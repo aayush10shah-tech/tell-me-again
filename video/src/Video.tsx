@@ -184,7 +184,7 @@ const Engine: React.FC = () => (
     <Sequence from={sec(3.7)} durationInFrames={sec(14.8)}><Clip file="interview" from={0} image="eng1" still zoom={[0, sec(2.5), 1.3, 500, 700]} /></Sequence>
     <Sequence from={sec(18.5)}><Clip file="interview" from={0} image="eng2" still zoom={[0, 1, 1.3, 500, 700]} /></Sequence>
     <Chip at={sec(1.0)} x={1250} y={110} tone="blue">WHISPER · ON DEVICE</Chip>
-    <Chip at={sec(2.2)} x={1250} y={180} tone="ink">23 s OF SPEECH → TEXT IN ~2 s</Chip>
+    <Chip at={sec(2.2)} x={1250} y={180} tone="ink">23 s OF SPEECH → TEXT IN ~3 s</Chip>
     <Chip at={sec(8.0)} x={1250} y={280}>people · places · years · feelings</Chip>
     <Chip at={sec(16.6)} x={1250} y={350}>“my father” → follow-up</Chip>
     <Chip at={sec(19.6)} x={1250} y={420} tone="blue">“arrived in Fall River” → follow-up</Chip>

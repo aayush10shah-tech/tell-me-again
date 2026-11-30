@@ -14,7 +14,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const base = import.meta.env.BASE_URL;
 
 function newSession(profile: Profile, demo: boolean): Session {
-  return { id: uid(), profile, turns: [], coverage: {}, usedEntities: [], demo, createdAt: new Date().toISOString().slice(0, 10) };
+  return { id: uid(), profile, turns: [], coverage: {}, usedEntities: [], demo, createdAt: new Date().toISOString() };
 }
 
 function Quilt({ coverage, small }: { coverage: Session['coverage']; small?: boolean }) {

@@ -24,7 +24,7 @@ This file holds everything for the Devpost submission. Copy each block into the 
 **On the submission form**
 - **Tick the opt-in for the CSC Innovation Award / Honorable Mention.** The repo and site are public, which the opt-in requires.
 - **AI disclosure:** paste section 6.
-- **Pre-existing work:** none. All code, the question bank, the demo audio and the video were made during the hackathon, Nov 25–29, 2026. Open-source libraries and models are credited in section 6.
+- **Pre-existing work:** build configuration adapted from PathLight. Paste the statement in section 6.
 
 ---
 
@@ -53,7 +53,7 @@ See `submission/ABSTRACT.md` (about 250 words). Paste it wherever the form asks 
 ## 5. Full project story (Devpost "About the project")
 
 ## Inspiration
-My grandparents have stories I have only heard in pieces. When I tried to interview one of them, I ran out of questions after five minutes. I didn't know what to ask next, and I didn't want to hold up a laptop and type. The U.S. Surgeon General's 2023 advisory calls loneliness an epidemic and reports that about half of U.S. adults experience it. Older adults and teens are often one call apart and still don't really talk. I wanted to build something that makes that conversation easier to start and worth keeping.
+Many families never record their grandparents' stories, and starting that conversation is hard: after the first few questions it is easy to run out of things to ask. The U.S. Surgeon General's 2023 advisory calls loneliness an epidemic, and reporting on it says about half of U.S. adults experience measurable loneliness. Tell Me Again makes that conversation easier to start and worth keeping.
 
 ## What it does
 Tell Me Again is a free web app for interviewing someone you love.
@@ -70,29 +70,30 @@ There is a built-in demo with a fictional grandfather, "Grandpa Teo", so anyone 
 
 ## How we built it
 - **App:** React + TypeScript + Vite, a static site on GitHub Pages.
-- **Speech-to-text:** Whisper tiny.en (8-bit ONNX), run in a Web Worker with Transformers.js and ONNX Runtime WebAssembly. 23 seconds of speech is transcribed in about 2.4 seconds on a laptop.
+- **Speech-to-text:** Whisper tiny.en (8-bit ONNX), run in a Web Worker with Transformers.js and ONNX Runtime WebAssembly. About 23 seconds of speech took roughly 2.4 to 3.2 seconds on one laptop.
 - **Understanding the answer:** each answer goes through two steps.
-  - **People, places, years and feelings:** found with `compromise` (an NLP library) plus my own rules. These tell a place someone *left* apart from a place they *arrived in*, so the follow-up question makes sense.
+  - **People, places, years and feelings:** found with `compromise` (an NLP library) plus hand-written rules. These tell a place someone *left* apart from a place they *arrived in*, so the follow-up question makes sense.
   - **Themes:** every sentence is embedded with **all-MiniLM-L6-v2**, a sentence-embedding model, and compared with anchor sentences for 12 life themes, then blended with a keyword score.
 - **Choosing questions:** up to two follow-ups built from what was just said, plus one question from the uncovered theme closest to the current story. 108 hand-written questions, plus 13 "history you lived" prompts tied to birth decade. Hard-times questions are marked "ask gently".
 - **Privacy:** both models and the WebAssembly runtime are served from the site itself. A Content-Security-Policy (`default-src 'self'`) blocks the page from contacting any other server. Interviews are saved only in the browser's IndexedDB, with a one-click delete.
 - **Keepsake:** a generator writes one self-contained HTML file, with the audio as data URIs, Whisper's timestamps for click-to-play and a print stylesheet.
-- **Testing:** 14 automated tests (Vitest). One checks that every question in the demo interview is one the engine actually suggests.
+- **Testing:** 17 automated tests (Vitest). One checks that every question in the demo interview is one the engine actually suggests.
 - **The video** is also built from code: Remotion for the motion graphics, Piper (open-source, offline text-to-speech) for the narration and Teo's voice, and a Python script that synthesizes the music and sound effects.
 
 ## Challenges we ran into
-- **Making AI private for real.** Most speech apps send audio to a server. Running Whisper in the browser meant self-hosting the model and the WebAssembly runtime. I had to find which runtime build the library actually loads, and make the security policy strict enough to prove nothing leaves the device, while still letting the model run.
-- **Follow-ups that aren't creepy or dumb.** Early versions asked "Why did you leave Fall River?" about the place he had just arrived in. I added rules that tell where someone came *from* apart from where they went *to*, and I show the reason for every suggestion so the person asking stays in control.
-- **Sensitive topics.** Questions about hard times can hurt. They are only suggested when the conversation goes there, they are labeled "ask gently", and the consent card says you can skip anything.
+- **Making the AI private.** Whisper runs in the browser, so the model and the WebAssembly runtime are self-hosted. The library loads a different runtime build than expected, and fonts inlined by the bundler broke the strict security policy, so both had to be tracked down.
+- **Silently lost words.** In testing, Whisper's timestamp mode dropped the last sentence of an answer. The app now detects speech after the last timestamp and transcribes it again. On the four demo answers (synthetic speech) the result is 1 wrong word in 234.
+- **Asking the right follow-up.** The engine separates places someone left from places they arrived in, and shows the reason for every suggestion.
+- **Sensitive topics.** Hard-times questions are labeled "ask gently", and the consent card says any question can be skipped.
 
 ## Accomplishments that we're proud of
-- It really works offline. After the first visit you can turn off Wi-Fi and do a whole interview.
+- After a first visit, a service worker keeps the app and models on the device, so it works offline.
 - The keepsake is a single file that will still open in 20 years: no app, no account, no server.
 - Every suggestion explains itself, so the AI helps the conversation without taking it over.
 
 ## What we learned
 - How to run transformer models in a browser (quantization, Web Workers, WebAssembly) and why model size matters on a phone.
-- How sentence embeddings measure meaning, and why I still needed keyword rules for reliability.
+- How sentence embeddings measure meaning, and why keyword rules are still needed for reliability.
 - That the best interview question is usually a follow-up about a name or place they just said, not a new topic.
 - How to design for consent and privacy from the start, not as an afterthought.
 
@@ -105,15 +106,15 @@ There is a built-in demo with a fictional grandfather, "Grandpa Teo", so anyone 
 
 ## 6. AI disclosure and credits (paste into the AI-use field)
 
-**AI inside the app:** Whisper tiny.en (OpenAI, MIT) for speech-to-text and all-MiniLM-L6-v2 (sentence-transformers, Apache-2.0) for sentence embeddings. Both run on the user's device through Transformers.js and ONNX Runtime Web. No AI API or paid service is used.
+**AI inside the app:** Whisper tiny.en for speech-to-text and all-MiniLM-L6-v2 for sentence embeddings, both running on the user's device through Transformers.js and ONNX Runtime Web. No AI API or paid service is used.
 
-**AI used to build it:** I used an AI coding assistant (Claude) to help write code, the question bank and the documentation, and to build the video and deck. I chose the idea, the features and the design, reviewed and tested everything, and can explain how each part works.
+**AI used to build it:** this project was built mostly by an AI coding assistant, Claude Code (Anthropic). Claude proposed the idea and wrote the code, question bank, tests, documents, deck and video pipeline. Aayush Shah set the goals, approved the plan and idea, and directed the work. [AAYUSH: edit so this matches exactly what you did, including any testing.]
 
-**AI-generated media:** the narration and the fictional Grandpa Teo's voice are text-to-speech (Piper, MIT, offline). Grandpa Teo is not a real person. The music and sound effects were generated by my own code.
+**AI-generated media:** the narration and Grandpa Teo's voice are synthetic speech made with Piper TTS (GPL-3.0). Grandpa Teo is fictional. The music and sound effects are synthesized by code.
 
-**Other open-source resources:** React, Vite, compromise, Literata and Courier Prime fonts (OFL), Remotion (free for individuals), Playwright, pptxgenjs.
+**Other resources:** React, Vite, compromise, Transformers.js, ONNX Runtime, Literata and Courier Prime fonts, Remotion, Playwright, pptxgenjs.
 
-**Pre-existing work:** none. All code was written during the hackathon.
+**Pre-existing work:** the build configuration (Vite config, TypeScript config, GitHub Actions workflow) and LICENSE file were adapted from PathLight, an earlier project by the same author. The app code, question bank, demo audio and video were made during the hackathon.
 
 ---
 
@@ -141,10 +142,10 @@ react, typescript, vite, transformers.js, onnx-runtime, webassembly, whisper, se
 
 | | |
 |---|---|
-| Speech-to-text speed | 23 s of audio in about 2.4 s (laptop, one CPU thread) |
+| Speech-to-text speed | about 23 s of audio in 2.4–3.2 s (one laptop, one CPU thread) |
 | Models downloaded on the first visit | about 90 MB total, cached after that |
 | Questions | 108 hand-written + 13 lived-history prompts, 12 themes |
-| Automated tests | 14 passing |
+| Automated tests | 17 passing |
 | Data sent to any server | none (enforced by the Content-Security-Policy) |
 | Cost to use | $0, no account |
 

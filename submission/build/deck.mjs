@@ -83,7 +83,7 @@ s.addNotes('After each answer it suggests three questions: follow-ups built from
 // 6. How the AI works
 s = pres.addSlide(); base(s, 'How the AI works, all on the device');
 title(s, 'Speech → meaning → the next question');
-[['Whisper tiny.en', 'speech → text + timestamps\n23 s of audio in ~2.4 s'], ['Entities', 'people, family, places\n(left vs. arrived), years, feelings'], ['MiniLM embeddings', 'each sentence vs. 12 life themes\n+ keyword score'], ['Follow-up engine', '2 follow-ups + 1 uncovered theme\n108 questions, 13 lived-history']].forEach(([h, t], i) => {
+[['Whisper tiny.en', 'speech → text + timestamps\n~23 s of audio in ~3 s'], ['Entities', 'people, family, places\n(left vs. arrived), years, feelings'], ['MiniLM embeddings', 'each sentence vs. 12 life themes\n+ keyword score'], ['Follow-up engine', '2 follow-ups + 1 uncovered theme\n108 questions, 13 lived-history']].forEach(([h, t], i) => {
   const x = 0.6 + i * 3.15;
   s.addShape(pres.ShapeType.roundRect, { x, y: 2.4, w: 2.85, h: 2.4, fill: { color: i === 3 ? P.blue : P.card }, line: { color: P.ink, width: 1.5 }, rectRadius: 0.08 });
   s.addText(h, { x: x + 0.15, y: 2.55, w: 2.55, h: 0.6, fontFace: SERIF, fontSize: 19, bold: true, color: i === 3 ? P.card : P.ink });
@@ -91,7 +91,7 @@ title(s, 'Speech → meaning → the next question');
   if (i < 3) s.addText('→', { x: x + 2.83, y: 3.2, w: 0.35, h: 0.6, fontFace: SERIF, fontSize: 24, color: P.rust });
 });
 s.addText('Transformers.js + ONNX Runtime WebAssembly in a Web Worker · models self-hosted · no API, no cost', { x: 0.6, y: 5.4, w: 12, h: 0.5, fontFace: MONO, fontSize: 13, color: P.blue, align: 'center' });
-s.addNotes('Whisper turns speech into text on the device. My engine finds entities and uses a sentence-embedding model to see which of 12 life themes the answer touched. Then it builds follow-ups and picks one uncovered theme. No API and no cost.');
+s.addNotes('Whisper turns speech into text on the device. The engine finds entities and uses a sentence-embedding model to see which of 12 life themes the answer touched. Then it builds follow-ups and picks one uncovered theme. No API and no cost.');
 
 // 7. The quilt
 s = pres.addSlide(); base(s, 'The quilt');

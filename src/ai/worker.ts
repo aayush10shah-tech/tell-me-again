@@ -2,6 +2,7 @@
 // all-MiniLM-L6-v2 for sentence embeddings. Model files and the WebAssembly runtime are
 // served from this site (see scripts/), so no audio or text is sent anywhere.
 import { pipeline, env } from '@huggingface/transformers';
+import { transcribeAll } from './tail';
 
 type Msg =
   | { type: 'init'; base: string }
@@ -44,9 +45,8 @@ self.onmessage = async (e: MessageEvent<Msg>) => {
     } else if (m.type === 'transcribe') {
       await ready;
       const t0 = performance.now();
-      const out = await asr(m.audio, { return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 });
-      const chunks = (out.chunks || []).map((c: { text: string; timestamp: [number, number | null] }) => ({ text: c.text.trim(), start: c.timestamp[0] ?? 0, end: c.timestamp[1] ?? c.timestamp[0] ?? 0 }));
-      post({ type: 'result', id: m.id, text: out.text, chunks, ms: performance.now() - t0 });
+      const { text, chunks } = await transcribeAll(asr, m.audio);
+      post({ type: 'result', id: m.id, text, chunks, ms: performance.now() - t0 });
     } else if (m.type === 'embed') {
       await ready;
       const out = await embedder(m.texts, { pooling: 'mean', normalize: true });
