@@ -75,7 +75,7 @@ export const Caption: React.FC<{ text: string; start: number; dur: number }> = (
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const t = (f - start) / fps;
   if (t < 0 || t > dur + 0.3) return null;
-  const parts = text.match(/[^.!?]+[.!?]+/g) || [text];
+  const parts = text.split(/(?<=[.!?])(?<!U\.S\.)\s+/);
   const total = parts.reduce((s, p) => s + p.length, 0);
   let acc = 0, cur = parts[parts.length - 1];
   for (const p of parts) { const end = ((acc + p.length) / total) * dur; if (t <= end) { cur = p; break; } acc += p.length; }

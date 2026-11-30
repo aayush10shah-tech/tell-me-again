@@ -48,7 +48,7 @@ const clean = (s: string) => s.replace(/[.,;:!?"]+$/g, '').replace(/^(the|a)\s+/
 
 /** Removes Whisper's non-speech markers and tidies spacing. */
 export function tidyTranscript(text: string): string {
-  return text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().replace(/^["“]+|["”]+$/g, '');
 }
 
 export function splitSentences(text: string): string[] {

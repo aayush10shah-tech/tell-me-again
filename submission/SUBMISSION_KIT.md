@@ -70,19 +70,19 @@ There is a built-in demo with a fictional grandfather, "Grandpa Teo", so anyone 
 
 ## How we built it
 - **App:** React + TypeScript + Vite, a static site on GitHub Pages.
-- **Speech-to-text:** Whisper tiny.en (8-bit ONNX), run in a Web Worker with Transformers.js and ONNX Runtime WebAssembly. About 23 seconds of speech took roughly 2.4 to 3.2 seconds on one laptop.
+- **Speech-to-text:** Whisper tiny.en (8-bit ONNX), run in a Web Worker with Transformers.js and ONNX Runtime WebAssembly. About 23 seconds of speech took roughly 2 to 3 seconds on one laptop.
 - **Understanding the answer:** each answer goes through two steps.
   - **People, places, years and feelings:** found with `compromise` (an NLP library) plus hand-written rules. These tell a place someone *left* apart from a place they *arrived in*, so the follow-up question makes sense.
   - **Themes:** every sentence is embedded with **all-MiniLM-L6-v2**, a sentence-embedding model, and compared with anchor sentences for 12 life themes, then blended with a keyword score.
 - **Choosing questions:** up to two follow-ups built from what was just said, plus one question from the uncovered theme closest to the current story. 108 hand-written questions, plus 13 "history you lived" prompts tied to birth decade. Hard-times questions are marked "ask gently".
 - **Privacy:** both models and the WebAssembly runtime are served from the site itself. A Content-Security-Policy (`default-src 'self'`) blocks the page from contacting any other server. Interviews are saved only in the browser's IndexedDB, with a one-click delete.
 - **Keepsake:** a generator writes one self-contained HTML file, with the audio as data URIs, Whisper's timestamps for click-to-play and a print stylesheet.
-- **Testing:** 17 automated tests (Vitest). One checks that every question in the demo interview is one the engine actually suggests.
+- **Testing:** 18 automated tests (Vitest). One checks that every question in the demo interview is one the engine actually suggests.
 - **The video** is also built from code: Remotion for the motion graphics, Piper (open-source, offline text-to-speech) for the narration and Teo's voice, and a Python script that synthesizes the music and sound effects.
 
 ## Challenges we ran into
 - **Making the AI private.** Whisper runs in the browser, so the model and the WebAssembly runtime are self-hosted. The library loads a different runtime build than expected, and fonts inlined by the bundler broke the strict security policy, so both had to be tracked down.
-- **Silently lost words.** In testing, Whisper's timestamp mode dropped the last sentence of an answer. The app now detects speech after the last timestamp and transcribes it again. On the four demo answers (synthetic speech) the result is 1 wrong word in 234.
+- **Silently lost words.** In testing, Whisper's timestamp mode dropped the last sentence of an answer. The app now detects speech after the last timestamp and transcribes it again. On the four demo answers (synthetic speech) the final transcripts have 11 word errors in 234 words (about 5%), counting spelling differences such as harbor/harbour.
 - **Asking the right follow-up.** The engine separates places someone left from places they arrived in, and shows the reason for every suggestion.
 - **Sensitive topics.** Hard-times questions are labeled "ask gently", and the consent card says any question can be skipped.
 
@@ -110,7 +110,7 @@ There is a built-in demo with a fictional grandfather, "Grandpa Teo", so anyone 
 
 **AI used to build it:** this project was built mostly by an AI coding assistant, Claude Code (Anthropic). Claude proposed the idea and wrote the code, question bank, tests, documents, deck and video pipeline. Aayush Shah set the goals, approved the plan and idea, and directed the work. [AAYUSH: edit so this matches exactly what you did, including any testing.]
 
-**AI-generated media:** the narration and Grandpa Teo's voice are synthetic speech made with Piper TTS (GPL-3.0). Grandpa Teo is fictional. The music and sound effects are synthesized by code.
+**AI-generated media:** the narration and Grandpa Teo's voice are synthetic speech made with Piper TTS (GPL-3.0), using voices trained on public-domain recordings (LJ Speech and LibriVox). Grandpa Teo is fictional. The music and sound effects are synthesized by code.
 
 **Other resources:** React, Vite, compromise, Transformers.js, ONNX Runtime, Literata and Courier Prime fonts, Remotion, Playwright, pptxgenjs.
 
@@ -142,10 +142,10 @@ react, typescript, vite, transformers.js, onnx-runtime, webassembly, whisper, se
 
 | | |
 |---|---|
-| Speech-to-text speed | about 23 s of audio in 2.4–3.2 s (one laptop, one CPU thread) |
+| Speech-to-text speed | about 23 s of audio in roughly 2–3 s (one laptop, one CPU thread) |
 | Models downloaded on the first visit | about 90 MB total, cached after that |
 | Questions | 108 hand-written + 13 lived-history prompts, 12 themes |
-| Automated tests | 17 passing |
+| Automated tests | 18 passing |
 | Data sent to any server | none (enforced by the Content-Security-Policy) |
 | Cost to use | $0, no account |
 

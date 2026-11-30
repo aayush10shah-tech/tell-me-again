@@ -1,7 +1,7 @@
 # Generates narration with Piper (offline neural TTS) and writes durations for the Remotion timeline.
 import json, subprocess, sys, wave, os
 V = sys.argv[1]
-VOICES = {"narrator": (f"{V}/en_US-lessac-high.onnx", "1.04"), "teo": (f"{V}/en_GB-alan-medium.onnx", "1.12")}
+VOICES = {"narrator": (f"{V}/en_US-ljspeech-high.onnx", "1.04"), "teo": (f"{V}/en_US-norman-medium.onnx", "1.15")}
 out = {}
 for line in json.load(open("narration.json", encoding="utf-8")):
     model, ls = VOICES[line["voice"]]

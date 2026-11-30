@@ -32,7 +32,8 @@ Built for the CSC Winter Sparkathon 2026 (theme: technology that helps people co
 | Speech-to-text speed (Whisper tiny.en, q8, WebAssembly, one thread, laptop) | about 23 s of speech in 2.4–3.2 s (one laptop) |
 | First-visit download (both models + runtime) | about 90 MB, cached after that |
 | Question bank | 108 hand-written questions across 12 themes, plus 13 lived-history prompts |
-| Automated tests | 17 (`npm test`), including a check that the demo interview follows the engine's own suggestions |
+| Speech-to-text errors on the four demo answers (synthetic speech, `scripts/eval-asr.ts`) | 11 of 234 words |
+| Automated tests | 18 (`npm test`), including a check that the demo interview follows the engine's own suggestions |
 
 ## Run it
 
@@ -47,7 +48,7 @@ npm test
 
 - **Models:** OpenAI Whisper tiny.en (MIT), ONNX export by onnx-community. sentence-transformers all-MiniLM-L6-v2 (Apache-2.0), ONNX export by Xenova. Both run with Transformers.js (Apache-2.0) and ONNX Runtime Web (MIT).
 - **Libraries:** React, Vite, compromise (MIT), Literata and Courier Prime fonts (OFL).
-- **Demo voice:** "Grandpa Teo" is fictional. His answers were written for this project and voiced with Piper TTS (GPL-3.0).
+- **Demo voice:** "Grandpa Teo" is fictional. His answers were written for this project and voiced with Piper TTS (GPL-3.0) using en_US-norman-medium, a voice trained on public-domain LibriVox recordings.
 - **AI tools used to build it:** Claude Code (Anthropic) proposed the idea and wrote most of the code, question bank, documents, deck and video pipeline. Aayush Shah set the goals, approved the plan and directed the work.
 - **Pre-existing work:** build configuration and LICENSE were adapted from PathLight, an earlier project by the same author.
 

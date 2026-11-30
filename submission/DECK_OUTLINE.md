@@ -3,7 +3,7 @@
 `TellMeAgain_Deck.pptx` follows this outline and is rebuilt by `submission/build/deck.mjs`. Speaker notes are in each slide.
 
 1. **Title.** Tell Me Again: interview someone you love, keep their voice.
-2. **The question you never asked.** Where did you grow up? How did you two meet? Most families never record the answers.
+2. **The question you never asked.** Where did you grow up? How did you two meet? Many families never record the answers.
 3. **Why it matters.** 1 in 2 U.S. adults report loneliness (U.S. Surgeon General, 2023). Teens and grandparents are one call apart, but it's hard to know what to ask next.
 4. **How it works.** Prepare → consent → talk → keepsake.
 5. **The follow-up engine.** Screenshot of the suggestions, each with its reason.

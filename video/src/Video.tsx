@@ -5,7 +5,7 @@ import D from './durations.json';
 import N from '../narration.json';
 // Moments in the recorded clips (seconds of video). The screencast drifts from the script's own
 // clock while Whisper keeps the CPU busy, so these were read off the frames themselves.
-const V = { answer1Playing: 4.7, answer1Done: 32.4, keepsakeOpen: 109.5, fileOpen: 1.3, fileClick: 4.6 };
+const V = { answer1Playing: 6.2, answer1Done: 28.3, keepsakeOpen: 96.9, fileOpen: 1.2, fileClick: 6.2 };
 import M from '../public/clips/marks.json';
 
 export const FPS = 30;
@@ -100,7 +100,7 @@ const Hook: React.FC = () => {
         </IndexCard>
       ))}
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: interpolate(f, [exit + 10, exit + 30], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
-        <Big style={{ textAlign: 'center' }}>Most families never<br />record the answers.</Big>
+        <Big style={{ textAlign: 'center' }}>Many families never<br />record the answers.</Big>
         <div style={{ marginTop: 30, font: `italic 400 52px ${SERIF}`, color: C.rust, opacity: late, transform: `translateY(${(1 - late) * 20}px)` }}>And one day, it's too late to ask.</div>
       </AbsoluteFill>
       {qs.map(([q, t]) => <Sfx key={q} at={sec(t)} name="click" vol={0.35} />)}
@@ -160,9 +160,9 @@ const Intro: React.FC = () => {
 
 const Prepare: React.FC = () => (
   <Paper>
-    <Clip file="home" from={M.home.loaded - 0.2} />
-    <Chip at={sec(M.home.prepare - M.home.loaded + 0.4)} x={110} y={120}>A1 · PREPARE</Chip>
-    <Chip at={sec(M.home.consent - M.home.loaded + 0.4)} x={110} y={190} tone="blue">A2 · CONSENT, READ ALOUD</Chip>
+    <Clip file="home" from={M.home.prepare - 1.2} />
+    <Chip at={sec(1.4)} x={110} y={120}>A1 · PREPARE</Chip>
+    <Chip at={sec(M.home.consent - M.home.prepare + 1.4)} x={110} y={190} tone="blue">A2 · CONSENT, READ ALOUD</Chip>
     <Narr id="prepare" />
   </Paper>
 );
@@ -180,14 +180,14 @@ const Record: React.FC = () => (
 
 const Engine: React.FC = () => (
   <Paper>
-    <Sequence durationInFrames={sec(3.7)}><Clip file="interview" from={V.answer1Done - 3.6} /></Sequence>
-    <Sequence from={sec(3.7)} durationInFrames={sec(14.8)}><Clip file="interview" from={0} image="eng1" still zoom={[0, sec(2.5), 1.3, 500, 700]} /></Sequence>
-    <Sequence from={sec(18.5)}><Clip file="interview" from={0} image="eng2" still zoom={[0, 1, 1.3, 500, 700]} /></Sequence>
+    <Sequence durationInFrames={sec(3.7)}><Clip file="interview" from={V.answer1Done - 2.4} /></Sequence>
+    <Sequence from={sec(3.7)} durationInFrames={sec(17.1)}><Clip file="interview" from={0} image="eng1" still zoom={[0, sec(2.5), 1.3, 500, 700]} /></Sequence>
+    <Sequence from={sec(20.8)}><Clip file="interview" from={0} image="eng2" still zoom={[0, 1, 1.3, 500, 700]} /></Sequence>
     <Chip at={sec(1.0)} x={1250} y={110} tone="blue">WHISPER · ON DEVICE</Chip>
     <Chip at={sec(2.2)} x={1250} y={180} tone="ink">23 s OF SPEECH → TEXT IN ~3 s</Chip>
     <Chip at={sec(8.0)} x={1250} y={280}>people · places · years · feelings</Chip>
-    <Chip at={sec(16.6)} x={1250} y={350}>“my father” → follow-up</Chip>
-    <Chip at={sec(19.6)} x={1250} y={420} tone="blue">“arrived in Fall River” → follow-up</Chip>
+    <Chip at={sec(18.4)} x={1250} y={350}>“my father” → follow-up</Chip>
+    <Chip at={sec(21.6)} x={1250} y={420} tone="blue">“arrived in Fall River” → follow-up</Chip>
     <Narr id="engine" />
   </Paper>
 );
@@ -208,13 +208,13 @@ const QuiltScene: React.FC = () => {
 };
 
 const Keepsake: React.FC = () => {
-  const split = sec(6.2);
+  const split = sec(7.2);
   const teoAt = sec(D.keepsake + 1.2);
   return (
     <Paper>
       <Sequence durationInFrames={split}><Clip file="interview" from={V.keepsakeOpen - 0.2} /></Sequence>
-      <Sequence durationInFrames={split}><Chip at={sec(3.6)} x={110} y={120}>FIX ONE WORD: “QUITE” → “QUIET”</Chip></Sequence>
-      <Sequence from={split} durationInFrames={sec(3.3)}><Clip file="keepsake-file" from={V.fileOpen} /></Sequence>
+      <Sequence durationInFrames={split}><Chip at={sec(4.8)} x={110} y={120}>FIX ONE WORD: “PALS” → “HOUSE”</Chip></Sequence>
+      <Sequence from={split} durationInFrames={sec(3.3)}><Clip file="keepsake-file" from={V.fileOpen} still /></Sequence>
       <Sequence from={split + sec(3.3)} durationInFrames={teoAt - split - sec(3.3)}><Clip file="keepsake-file" from={0} image="file-pre" still zoom={[0, sec(2.5), 1.3, 720, 520]} /></Sequence>
       <Sequence from={teoAt} durationInFrames={sec(4.8)}><Clip file="keepsake-file" from={V.fileClick} still zoom={[0, 1, 1.3, 720, 520]} /></Sequence>
       <Sequence from={teoAt + sec(4.8)}><Clip file="keepsake-file" from={0} image="file-end" still zoom={[0, 1, 1.3, 720, 520]} /></Sequence>
@@ -222,7 +222,7 @@ const Keepsake: React.FC = () => {
       <Sequence from={teoAt - sec(0.4)}><Chip at={0} x={110} y={190}>CLICK A LINE → HEAR IT</Chip></Sequence>
       <Sequence from={teoAt}>
         <Audio src={staticFile('audio/teo-kind.wav')} />
-        <Caption text="If you remember one thing from me, remember her kindness. Be kind first, and the rest will come." start={0} dur={D['teo-kind']} />
+        <Caption text="Be kind first, and the rest will come." start={0} dur={D['teo-kind']} />
       </Sequence>
       <Narr id="keepsake" />
     </Paper>

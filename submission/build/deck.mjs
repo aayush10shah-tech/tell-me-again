@@ -31,14 +31,14 @@ s.addNotes('Hi, I\'m Aayush. This is Tell Me Again, an app that helps you interv
 
 // 2. The question you never asked
 s = pres.addSlide(); base(s, 'The problem');
-title(s, 'Most families never record the answers.');
+title(s, 'Many families never record the answers.');
 ['Where did you grow up?', 'How did you two meet?', 'What were you afraid of?'].forEach((q, i) => {
   s.addShape(pres.ShapeType.rect, { x: 0.9 + i * 4.1, y: 2.5 + (i % 2) * 0.5, w: 3.7, h: 1.9, fill: { color: P.card }, line: { color: P.rule }, rotate: [-3, 2, -1.5][i] });
   s.addShape(pres.ShapeType.rect, { x: 0.9 + i * 4.1, y: 2.5 + (i % 2) * 0.5, w: 3.7, h: 0.09, fill: { color: P.rust }, line: { color: P.rust }, rotate: [-3, 2, -1.5][i] });
   s.addText(q, { x: 1.1 + i * 4.1, y: 2.8 + (i % 2) * 0.5, w: 3.3, h: 1.3, fontFace: SERIF, fontSize: 24, bold: true, color: P.ink, rotate: [-3, 2, -1.5][i] });
 });
 s.addText('And one day, it\'s too late to ask.', { x: 0.6, y: 5.6, w: 12, h: 0.7, fontFace: SERIF, fontSize: 26, italic: true, color: P.rust, align: 'center' });
-s.addNotes('Everyone has questions they never got to ask a grandparent. Most families never record the answers, and one day it is too late.');
+s.addNotes('Everyone has questions they never got to ask a grandparent. Many families never record the answers, and one day it is too late.');
 
 // 3. Why it matters
 s = pres.addSlide(); base(s, 'Why it matters');

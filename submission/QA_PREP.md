@@ -10,7 +10,7 @@ Three reasons. First, privacy: an interview with a grandparent is personal, and 
 The site ships a Content-Security-Policy with `default-src 'self'` and no outside `connect-src`. The browser itself refuses any request to another server. The models and the WebAssembly runtime are served from the same site. You can open DevTools during an interview and watch the network tab: nothing goes to another site.
 
 **How accurate is the transcription?**
-Whisper tiny.en is the smallest English model, chosen so it loads fast on a phone. On the four demo answers it got 1 word wrong out of 234 ("quite" for "quiet"). That is clear synthetic speech, so expect more mistakes with real voices. That's why the keepsake screen lets you fix the transcript before downloading. Names and unusual places are the most common mistakes.
+Whisper tiny.en is the smallest English model, chosen so it loads fast on a phone. On the four demo answers it made 11 word errors in 234 words, about 5% (for example "pals" for "house"). That is clear synthetic speech, and the speaking pace was picked from several options, so expect more mistakes with real voices. That's why the keepsake screen lets you fix the transcript before downloading. Names and unusual places are the most common mistakes.
 
 **How fast is it?**
 About 23 seconds of speech took 2.4 to 3.2 seconds on one laptop, on one CPU thread. The first visit downloads about 90 MB of model files. After that they're cached and the app works offline.
@@ -34,5 +34,5 @@ More languages first, since many grandparents prefer their first language. Then 
 - 12 themes, 108 questions, 13 lived-history prompts
 - about 23 s of speech in 2.4–3.2 s
 - about 90 MB of models on the first visit, then offline
-- 17 automated tests
+- 18 automated tests
 - $0, no account, nothing uploaded

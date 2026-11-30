@@ -1,5 +1,5 @@
 [
-  {"id": "hook", "voice": "narrator", "text": "Everyone has questions they never got to ask a grandparent. Where did you grow up? How did you two meet? What were you afraid of? Most families never record the answers. And one day, it's too late to ask."},
+  {"id": "hook", "voice": "narrator", "text": "Everyone has questions they never got to ask a grandparent. Where did you grow up? How did you two meet? What were you afraid of? Many families never record the answers. And one day, it's too late to ask."},
   {"id": "problem", "voice": "narrator", "text": "The U.S. Surgeon General calls loneliness an epidemic. About half of American adults report it. Teens and grandparents are often one phone call apart, and still don't really talk. Not because they don't want to. Because it's hard to know what to ask next."},
   {"id": "intro", "voice": "narrator", "text": "Tell Me Again is a free web app that helps you interview someone you love, and keeps their stories in their own voice."},
   {"id": "prepare", "voice": "narrator", "text": "Tell it who you're talking to, and roughly when they were born. Then read the consent card out loud, so they agree to be recorded, and know they can skip anything."},
@@ -9,5 +9,5 @@
   {"id": "keepsake", "voice": "narrator", "text": "When you're done, fix any mistakes, and download the keepsake. One file, with their voice, the chapters and the best lines. It opens in any browser, even offline. Click a sentence, and you hear them say it."},
   {"id": "privacy", "voice": "narrator", "text": "And nothing leaves your device. No account. No server. The browser itself blocks the page from contacting anything else."},
   {"id": "close", "voice": "narrator", "text": "Tell Me Again. Ask them now. Keep their voice forever."},
-  {"id": "teo-kind", "voice": "teo", "text": "If you remember one thing from me, remember her kindness. Be kind first, and the rest will come."}
+  {"id": "teo-kind", "voice": "teo", "text": "Be kind first, and the rest will come."}
 ]

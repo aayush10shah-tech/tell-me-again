@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { sentenceTimes } from '../src/engine/keepsake';
 import { joinOverlap, transcribeAll, type Asr } from '../src/ai/tail';
 
 describe('tail recovery', () => {
@@ -19,5 +20,15 @@ describe('tail recovery', () => {
     const asr: Asr = async () => { calls++; return { text: 'All of it.', chunks: [{ text: 'All of it.', timestamp: [0, 9.5] }] }; };
     expect((await transcribeAll(asr, new Float32Array(10 * 16000))).text).toBe('All of it.');
     expect(calls).toBe(1);
+  });
+});
+
+describe('click-to-hear timing', () => {
+  it('gives sentences inside one segment different, increasing start times', () => {
+    const t = sentenceTimes({ id: 'a', question: '', transcript: 'One two three. Four five six. Seven eight.', durationSec: 12, chunks: [{ text: 'One two three. Four five six.', start: 0, end: 8 }, { text: 'Seven eight.', start: 8, end: 12 }] });
+    expect(t[0].t).toBe(0);
+    expect(t[1].t).toBeGreaterThan(3);
+    expect(t[1].t).toBeLessThan(5);
+    expect(t[2].t).toBeCloseTo(8, 0);
   });
 });

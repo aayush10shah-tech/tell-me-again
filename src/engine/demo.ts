@@ -19,10 +19,10 @@ export const DEMO_TURNS: DemoTurn[] = [
   },
   {
     question: 'What surprised you most when you first arrived in Fall River?', themeId: 'journeys', audio: 'demo/teo-3.mp3',
-    script: 'Oh, the cold! I had never seen snow in my life. I worked nights in the mill with my uncle, and I could not speak English, so I felt very lonely. But on Saturdays there was a dance at the Portuguese club, and that is where I met your grandmother, Lucia. She laughed at my terrible dancing.',
+    script: 'Oh, the cold! I had never seen snow in my life. I worked nights in the mill with my uncle, and I could not speak English, so I felt very lonely. But on Saturdays there was a dance at the Portuguese club, and that is where I met your grandmother, Rosa. She laughed at my terrible dancing.',
   },
   {
-    question: 'What was Lucia like? Tell me a story about Lucia.', themeId: 'love', audio: 'demo/teo-4.mp3',
-    script: 'Lucia was the bravest person I ever knew. She worked all day, she raised three children, and she still made soup for every neighbour who was sick. I learned more from her than from anyone. If you remember one thing from me, remember her kindness. Be kind first, and the rest will come.',
+    question: 'What was Rosa like? Tell me a story about Rosa.', themeId: 'love', audio: 'demo/teo-4.mp3',
+    script: 'Rosa was the bravest person I ever knew. She worked all day, she raised three children, and she still made soup for every neighbour who was sick. I learned more from her than from anyone. If you remember one thing from me, remember her kindness. Be kind first, and the rest will come.',
   },
 ];

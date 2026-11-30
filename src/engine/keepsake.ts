@@ -14,18 +14,23 @@ export interface KeepsakeInput {
   date: string;
 }
 
-/** Start time (seconds) for each sentence, using Whisper's chunk timestamps when present. */
+/** Start time (seconds) for each sentence. A Whisper segment can hold several sentences, so the time is
+ *  interpolated inside the segment by character position. This also copes with edited transcripts. */
 export function sentenceTimes(turn: Turn): { text: string; t: number }[] {
   const sentences = splitSentences(turn.transcript);
-  if (!turn.chunks.length) {
-    const total = turn.transcript.length || 1;
-    let pos = 0;
-    return sentences.map((s) => { const t = (pos / total) * turn.durationSec; pos += s.length + 1; return { text: s, t }; });
-  }
-  return sentences.map((s) => {
-    const head = s.slice(0, 18).toLowerCase();
-    const c = turn.chunks.find((ch) => ch.text.toLowerCase().includes(head.slice(0, 12))) || turn.chunks[0];
-    return { text: s, t: c.start };
+  const segs = turn.chunks.length ? turn.chunks : [{ text: turn.transcript, start: 0, end: turn.durationSec }];
+  const segChars = segs.reduce((n, c) => n + c.text.length + 1, 0) || 1;
+  const scale = segChars / (sentences.reduce((n, x) => n + x.length + 1, 0) || 1);
+  let pos = 0;
+  return sentences.map((text) => {
+    let left = pos * scale;
+    pos += text.length + 1;
+    for (const c of segs) {
+      const len = c.text.length + 1;
+      if (left < len) return { text, t: c.start + (left / len) * (c.end - c.start) };
+      left -= len;
+    }
+    return { text, t: segs[segs.length - 1].start };
   });
 }
 
