@@ -1,0 +1,14 @@
+node_modules
+dist
+public/models
+public/ort
+*.tsbuildinfo
+video/node_modules
+video/out
+submission/build/node_modules
+.DS_Store
+video/public/clips/_tmp
+video/public/audio/music.wav
+video/public/clips
+video/public/frames
+submission/screenshots/*.tmp

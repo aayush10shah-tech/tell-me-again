@@ -1,0 +1,17 @@
+{
+  "name": "tell-me-again-video",
+  "private": true,
+  "description": "The demo video, built from code with Remotion: motion graphics, screen clips, Piper narration and a generated music bed.",
+  "scripts": {
+    "narration": "python make_narration.py",
+    "music": "python make_music.py 185",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts TellMeAgain out/TellMeAgain_Demo.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.200",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.200"
+  }
+}

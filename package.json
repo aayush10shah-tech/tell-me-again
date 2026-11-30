@@ -1,0 +1,36 @@
+{
+  "name": "tell-me-again",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tell Me Again: interview a grandparent, keep the story. On-device speech recognition and follow-up questions.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "models": "node scripts/fetch-models.mjs",
+    "predev": "node scripts/copy-ort.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-ort.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.0.0",
+    "@fontsource/literata": "^5.0.0",
+    "@huggingface/transformers": "3.0.2",
+    "compromise": "14.14.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.16.5",
+    "@types/react": "18.3.11",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.2",
+    "ffmpeg-static": "^5.2.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.9",
+    "vitest": "2.1.3"
+  }
+}
