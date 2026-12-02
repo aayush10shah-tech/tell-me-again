@@ -270,7 +270,7 @@ const Close: React.FC = () => {
         <div style={{ font: `600 140px/1 ${SERIF}`, color: C.ink, opacity: s, transform: `scale(${0.9 + s * 0.1})` }}>Tell Me <span style={{ fontStyle: 'italic', color: C.rust }}>Again</span></div>
         <div style={{ font: `italic 400 46px ${SERIF}`, color: C.ink2, marginTop: 26, opacity: s }}>Ask them now. Keep their voice forever.</div>
         <div style={{ marginTop: 54, font: `700 32px ${MONO}`, color: C.blue, opacity: u, transform: `translateY(${(1 - u) * 16}px)` }}>aayush10shah-tech.github.io/tell-me-again</div>
-        <div style={{ marginTop: 14, font: `22px ${MONO}`, color: C.ink2, opacity: u, letterSpacing: 2 }}>FREE · OPEN SOURCE · CSC WINTER SPARKATHON 2026</div>
+        <div style={{ marginTop: 14, font: `22px ${MONO}`, color: C.ink2, opacity: u, letterSpacing: 2 }}>FREE · OPEN SOURCE · RUNS ON YOUR DEVICE</div>
       </AbsoluteFill>
       <Narr id="close" />
     </Paper>

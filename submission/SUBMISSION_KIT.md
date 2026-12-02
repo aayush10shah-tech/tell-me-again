@@ -1,8 +1,6 @@
-# Tell Me Again: submission kit (CSC Winter Sparkathon 2026)
+# Tell Me Again: submission kit
 
-This file holds everything for the Devpost submission. Copy each block into the field it is labeled for.
-
-**Deadline:** the CSC page says both "Nov 30, 2026 @ 12:00am PST" and "12:00 PM Pacific Time on November 30". Submit before **11:59 pm PST on Nov 29** to be safe.
+This file holds everything for the Devpost submissions. Copy each block into the field it is labeled for. Sections 2 to 9 are the same for every hackathon; section 1 lists what each one asks for.
 
 ---
 
@@ -14,17 +12,32 @@ This file holds everything for the Devpost submission. Copy each block into the 
 | Tagline (under 60 characters) | Interview a grandparent. Keep their voice. |
 | Live demo | https://aayush10shah-tech.github.io/tell-me-again/ |
 | Demo that opens straight to the fictional interview | https://aayush10shah-tech.github.io/tell-me-again/#demo |
-| Source code | https://github.com/aayush10shah-tech/tell-me-again |
-| Demo video | `submission/TellMeAgain_Demo.mp4` (1080p, with narration, music and sound effects). Upload it to YouTube as Unlisted and paste the link here: ________ |
+| Source code | https://github.com/aayush10shah-tech/tell-me-again (public) |
+| Demo video | `submission/TellMeAgain_Demo.mp4` (2:22, 1080p, with narration, music and sound effects). Upload it to YouTube as Unlisted, with embedding allowed, and paste the link here: ________ |
 | Slide deck | `submission/TellMeAgain_Deck.pptx` (10 slides with speaker notes) |
 | Example keepsake | `submission/Grandpa-Teo-keepsake-example.html`. Open it in any browser and click a sentence. |
-| Team | Aayush Shah |
+| Team | Aayush Shah (solo) |
 | License | MIT |
+| When it was made | Nov 29, 2026 (first commit 6:24 pm PST). It was first made for the CSC Winter Sparkathon 2026 but was not submitted there. |
 
-**On the submission form**
-- **Tick the opt-in for the CSC Innovation Award / Honorable Mention.** The repo and site are public, which the opt-in requires.
-- **AI disclosure:** paste section 6.
-- **Pre-existing work:** build configuration adapted from PathLight. Paste the statement in section 6.
+### Where to submit, and what each one asks for
+
+Deadlines checked Nov 30, 2026. Check each page again before submitting.
+
+| Hackathon | Deadline (PST) | Pick this | Extra things to do |
+|---|---|---|---|
+| [STEM2Connect AI Hackathon](https://stem2connect-online-hackathon.devpost.com/) | **Dec 4, 8:59 pm** | Track: **Community Impact** (say so in the description) | Previously built projects are allowed if disclosed: paste the "Previously built" line below. AI-assistant use must be disclosed in the README (done) and in the Devpost description (paste section 6). Under-18 entrants need a parent's permission. Video 6 min or less. One project per team. |
+| [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) | **Dec 20, 9:00 pm** | Track: **General** | Video 2 to 3 min (this one is 2:22). Public repo. One submission per team, one track. |
+| [GenHacks](https://genhacks-open.devpost.com/) | **Dec 26, 2:00 pm** | Track: **Open** or **AI** | The project must have started after Nov 1 (it started Nov 29). List the PathLight build config as reused and name the AI tools (section 6). Video 3 min or less, with YouTube embedding on. |
+| [Teens in AI Global Challenge 2027](https://teens-in-ai.devpost.com/) | **Feb 15, 2027, 10:45 am** | Track: **AI for Social Good** (or the closest listed social-good track) | Ages 13 to under 18. AI must be central (Whisper and MiniLM are). Video 2 to 5 min, public repo, working demo. Fill in their separate registration form, or you can't win prizes. |
+
+**Previously built (paste where a form asks about existing work):** Tell Me Again was made on Nov 29, 2026, for the CSC Winter Sparkathon, and was not submitted there. It may also be entered in other hackathons whose rules allow that. Its build configuration and LICENSE file were adapted from PathLight, an earlier project by the same author.
+
+If a later rule says a project can only be entered in one hackathon, or must be built during that hackathon, skip that one.
+
+**On every form**
+- **AI disclosure:** paste section 6. First edit the bracketed line in it so it says exactly what you did.
+- **Pre-existing work:** paste the "Previously built" line above.
 
 ---
 
@@ -114,7 +127,7 @@ There is a built-in demo with a fictional grandfather, "Grandpa Teo", so anyone 
 
 **Other resources:** React, Vite, compromise, Transformers.js, ONNX Runtime, Literata and Courier Prime fonts, Remotion, Playwright, pptxgenjs.
 
-**Pre-existing work:** the build configuration (Vite config, TypeScript config, GitHub Actions workflow) and LICENSE file were adapted from PathLight, an earlier project by the same author. The app code, question bank, demo audio and video were made during the hackathon.
+**Pre-existing work:** the build configuration (Vite config, TypeScript config, GitHub Actions workflow) and LICENSE file were adapted from PathLight, an earlier project by the same author. The app code, question bank, demo audio and video were made on Nov 29, 2026. The project was first made for the CSC Winter Sparkathon 2026 and was not submitted there.
 
 ---
 

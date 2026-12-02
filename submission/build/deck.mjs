@@ -25,7 +25,7 @@ const shot = (slide, name, x, y, w, h) => {
 let s = pres.addSlide(); base(s);
 s.addText([{ text: 'Tell Me ', options: { color: P.ink } }, { text: 'Again', options: { color: P.rust, italic: true } }], { x: 0.8, y: 2.1, w: 7, h: 1.4, fontFace: SERIF, fontSize: 66, bold: true });
 s.addText('Interview someone you love.\nKeep their stories in their own voice.', { x: 0.8, y: 3.5, w: 6.6, h: 1.2, fontFace: SERIF, fontSize: 22, color: P.ink2 });
-s.addText('Aayush Shah · CSC Winter Sparkathon 2026\naayush10shah-tech.github.io/tell-me-again', { x: 0.8, y: 5.3, w: 7, h: 0.8, fontFace: MONO, fontSize: 13, color: P.blue });
+s.addText('Aayush Shah · 2026\naayush10shah-tech.github.io/tell-me-again', { x: 0.8, y: 5.3, w: 7, h: 0.8, fontFace: MONO, fontSize: 13, color: P.blue });
 shot(s, '09-keepsake', 7.7, 1.4, 5.0, 3.125);
 s.addNotes('Hi, I\'m Aayush. This is Tell Me Again, an app that helps you interview someone you love, like a grandparent, and keeps their stories in their own voice.');
 

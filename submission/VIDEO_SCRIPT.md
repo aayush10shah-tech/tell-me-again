@@ -21,6 +21,6 @@ The finished video is `submission/TellMeAgain_Demo.mp4` (about 2:20, 1920×1080,
 | Quilt | A big animated quilt filling patch by patch, with stitch sounds | "Twelve parts of a life become a quilt. Each patch fills in as that part of the story comes up, so you can see what you haven't asked yet." |
 | Keepsake | Screen: fixing "pals" to "house". Then the downloaded file opened offline, a line clicked, and Teo's voice: "Be kind first, and the rest will come." | "When you're done, fix any mistakes, and download the keepsake. One file, with their voice, the chapters and the best lines. It opens in any browser, even offline. Click a sentence, and you hear them say it." |
 | Privacy | The CSP typing out on a dark code card. "Your recording → BLOCKED" | "And nothing leaves your device. No account. No server. The browser itself blocks the page from contacting anything else." |
-| Close | The wordmark, the URL, "CSC Winter Sparkathon 2026" | "Tell Me Again. Ask them now. Keep their voice forever." |
+| Close | The wordmark, the URL, "Free · open source · runs on your device" | "Tell Me Again. Ask them now. Keep their voice forever." |
 
 **Before uploading:** watch it once with sound. Upload to YouTube as Unlisted. The burned-in captions are already correct.

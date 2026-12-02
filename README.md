@@ -6,7 +6,7 @@ Tell Me Again helps a teenager interview a grandparent or older relative. While 
 
 **Live app:** https://aayush10shah-tech.github.io/tell-me-again/ · **Demo interview (no mic needed):** https://aayush10shah-tech.github.io/tell-me-again/#demo
 
-Built for the CSC Winter Sparkathon 2026 (theme: technology that helps people connect and share meaningful experiences).
+Made in November 2026 by a high-school student, as a hackathon project about technology that helps people connect and share meaningful experiences.
 
 ## How it works
 
